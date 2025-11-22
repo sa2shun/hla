@@ -1,0 +1,25 @@
+# DCLM Dataset Configuration
+dataset:
+  name: "dclm"  # or other corpus name
+  data_dir: "data/dclm"  # path to preprocessed data
+  tokenizer_path: "data/tokenizer"  # path to tokenizer (SentencePiece model)
+  tokenizer_type: "sentencepiece"  # sentencepiece or huggingface
+  
+  # Data splits
+  train_split: 0.95
+  val_split: 0.025
+  test_split: 0.025
+  
+  # Sequence settings
+  sequence_length: 2048
+  overlap: 0  # overlap between sequences (for sliding window)
+  
+  # DataLoader settings
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
+  
+  # Preprocessing
+  shuffle: true
+  seed: 42
+

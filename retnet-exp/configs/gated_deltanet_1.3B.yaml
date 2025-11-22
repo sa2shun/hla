@@ -1,0 +1,41 @@
+# Gated DeltaNet 1.3B Configuration
+model:
+  name: "gated_deltanet"
+  vocab_size: 50257
+  hidden_size: 2048
+  num_layers: 24
+  num_heads: 16
+  ffn_size: 8192
+  max_seq_length: 2048
+  dropout: 0.1
+  layer_norm_eps: 1e-5
+  use_bias: false
+  
+  # Gated DeltaNet specific
+  retention_heads: 16
+  chunk_size: 512
+  use_gate: true
+  gate_fn: "swish"
+  delta_alpha: 0.5
+
+training:
+  batch_size: 4
+  gradient_accumulation_steps: 8
+  max_steps: 100000
+  learning_rate: 6e-4
+  weight_decay: 0.1
+  warmup_steps: 2000
+  lr_scheduler: "cosine"
+  max_grad_norm: 1.0
+  precision: "bf16-mixed"
+  
+  log_every_n_steps: 10
+  val_check_interval: 0.5
+  save_top_k: 3
+  monitor: "val_loss"
+
+distributed:
+  strategy: "ddp"
+  num_nodes: 1
+  devices: 8
+
