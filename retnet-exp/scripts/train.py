@@ -7,9 +7,9 @@ import argparse
 import os
 import yaml
 import torch
-from pytorch_lightning import Trainer
-from pytorch_lightning.callbacks import ModelCheckpoint, LearningRateMonitor
-from pytorch_lightning.loggers import TensorBoardLogger
+from lightning import Trainer
+from lightning.pytorch.callbacks import ModelCheckpoint, LearningRateMonitor
+from lightning.pytorch.loggers import TensorBoardLogger
 
 from src.models import (
     TransformerLM,
@@ -198,7 +198,7 @@ def main():
         val_check_interval=model_config["training"]["val_check_interval"],
         callbacks=[checkpoint_callback, lr_monitor],
         logger=logger,
-        resume_from_checkpoint=args.resume,
+        ckpt_path=args.resume,
     )
     
     # Train

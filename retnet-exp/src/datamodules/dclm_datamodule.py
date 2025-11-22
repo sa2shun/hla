@@ -5,7 +5,7 @@ import os
 from typing import Optional
 import torch
 from torch.utils.data import Dataset, DataLoader
-from pytorch_lightning import LightningDataModule
+from lightning.pytorch import LightningDataModule
 import numpy as np
 
 from src.utils.tokenizer import Tokenizer
